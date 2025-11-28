@@ -16,9 +16,8 @@ class Settings(BaseSettings):
     # Path to the system prompt file, relative to the backend root.
     OLLAMA_SYSTEM_PROMPT_PATH: str = "app/core/system_prompt.txt"
 
-    # API key for the "Have I Been Pwned" service.
-    # For educational use, can be left unset, but the email recon tool will be disabled.
-    HIBP_API_KEY: str | None = None
+    # API key for the Shodan service. (Required for IoT Device Search)
+    SHODAN_API_KEY: str | None = None
 
     LOG_LEVEL: str = "INFO"
 

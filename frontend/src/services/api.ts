@@ -1,8 +1,9 @@
 import type { 
   DorkingResponse, 
-  Breach, 
   DorkingGenerateResponse, 
-  DorkingAnalysisResponse 
+  DorkingAnalysisResponse,
+  WhoisData,
+  ShodanSearchResponse
 } from '../types.ts';
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 
@@ -80,18 +81,33 @@ export async function analyzeDorkingResults(query: string): Promise<DorkingAnaly
   });
 }
 
-
-// --- Email Breach Endpoints ---
+// --- WHOIS Endpoint ---
 
 /**
- * Checks an email address for public data breaches using the HIBP service.
- * @param email The email address to check.
- * @returns A promise that resolves to a list of breaches.
+ * Fetches WHOIS registration data for a given domain.
+ * @param domain The domain name to look up.
+ * @returns A promise that resolves to the WHOIS data.
  */
-export async function checkEmailBreaches(email: string): Promise<Breach[]> {
-  const encodedEmail = encodeURIComponent(email);
-  return apiService<Breach[]>(`/api/v1/osint/email/breaches/${encodedEmail}`, {
+export async function getWhois(domain: string): Promise<WhoisData> {
+  const encodedDomain = encodeURIComponent(domain);
+  return apiService<WhoisData>(`/api/v1/osint/whois/${encodedDomain}`, {
     method: 'GET',
   });
 }
+
+// --- Shodan Endpoint ---
+
+/**
+ * Searches Shodan for devices and services based on a given query.
+ * @param query The Shodan search query.
+ * @returns A promise that resolves to the Shodan search response.
+ */
+export async function searchShodan(query: string): Promise<ShodanSearchResponse> {
+  const encodedQuery = encodeURIComponent(query);
+  return apiService<ShodanSearchResponse>(`/api/v1/osint/shodan/search?query=${encodedQuery}`, {
+    method: 'GET',
+  });
+}
+
+
 

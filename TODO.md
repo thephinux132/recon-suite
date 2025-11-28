@@ -4,8 +4,23 @@ This file outlines the future work and planned features for the Recon Suite appl
 
 ## Immediate Next Steps
 
-- [ ] **Fix HIBP API Key Loading:** The backend is currently not loading the `HIBP_API_KEY` from the `.env` file. This needs to be debugged so the Email Breach Check feature is fully functional.
-- [ ] **Install `subfinder`:** The Subdomain Enumeration service depends on the `subfinder` binary. Add instructions to the README on how to install it.
+- [x] **Email Breach Check Feature Removed:** The HIBP-based email breach check feature was removed as it requires a paid API key, which is outside the project's constraints.
+
+- [x] **Install `subfinder`:** The Subdomain Enumeration service depends on the `subfinder` binary. Add instructions to the README on how to install it.
+
+## Available OSINT Modules
+
+- [x] **WHOIS Lookup:**
+    - **Goal:** Look up public registration data for a domain name.
+    - **Tool:** Implemented using the `python-whois` library.
+    - **Backend:** A `whois_service.py` and API endpoint are in place.
+    - **Frontend:** A `WhoisPage.tsx` provides the UI.
+
+- [x] **Shodan Search:**
+    - **Goal:** Search for internet-connected devices and services using Shodan.
+    - **Tool:** Implemented using the official `shodan` Python library.
+    - **Backend:** A `shodan_service.py` and API endpoint are in place, requiring a `SHODAN_API_KEY`.
+    - **Frontend:** A `ShodanPage.tsx` provides the UI.
 
 ## Future OSINT Modules
 
@@ -16,15 +31,6 @@ Based on the goal of creating an educational OSINT tool, here are the next modul
     - **Tool:** Integrate the `sherlock` command-line tool.
     - **Backend:** Create a `sherlock_service.py` that runs the tool as a subprocess.
     - **Frontend:** Create a `UsernameReconPage.tsx` with an input for the username and a display for the results (links to profiles found).
-
-- [ ] **IoT Device Search:**
-    - **Goal:** Allow users to query for Internet of Things (IoT) devices using the Shodan API.
-    - **Tool:** Use the official `shodan` Python library.
-    - **Backend:**
-        - Add `SHODAN_API_KEY` to the configuration.
-        - Create a `shodan_service.py` to wrap the Shodan API calls.
-        - Create API endpoints for searching hosts (e.g., `/api/v1/osint/iot/search?query=...`).
-    - **Frontend:** Create an `IoTReconPage.tsx` for entering Shodan search queries and displaying the results.
 
 - [ ] **Subdomain Takeover Scan:**
     - **Goal:** After finding subdomains, check if any are vulnerable to subdomain takeover.

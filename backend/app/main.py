@@ -2,7 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 # Import API routers
-from app.api.osint import dorking, subdomain, email
+from app.api.osint import dorking, subdomain, whois, shodan
 from app.api import generative
 # from app.core.config import settings
 
@@ -70,5 +70,7 @@ def check_health():
 # Include the dorking router with a URL prefix and tags for documentation
 app.include_router(dorking.router, prefix="/api/v1/osint/dorking", tags=["OSINT - Dorking"])
 app.include_router(subdomain.router, prefix="/api/v1/osint/subdomains", tags=["OSINT - Subdomains"])
-app.include_router(email.router, prefix="/api/v1/osint/email", tags=["OSINT - Email"])
+app.include_router(whois.router, prefix="/api/v1/osint/whois", tags=["OSINT - WHOIS"])
+app.include_router(shodan.router, prefix="/api/v1/osint/shodan", tags=["OSINT - Shodan"])
+
 app.include_router(generative.router, prefix="/api/v1", tags=["Generative AI"])

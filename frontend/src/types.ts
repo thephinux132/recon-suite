@@ -20,17 +20,71 @@ export interface DorkingGenerateResponse {
 }
 
 export interface DorkingAnalysisResponse {
+
   analysis: string;
+
 }
 
-// --- Breach Types ---
 
-export interface Breach {
-  name: string;
-  title: string;
-  domain: string;
-  breach_date: string;
-  pwn_count: number;
-  description: string;
-  data_classes: string[];
-}
+
+// --- WHOIS Types ---
+
+
+
+export interface WhoisData {
+
+  domain_name: string | string[];
+
+  registrar: string;
+
+  creation_date: string | string[] | Date | Date[];
+
+  expiration_date: string | string[] | Date | Date[];
+
+  name_servers: string[];
+
+  status: string;
+
+  emails: string | string[];
+
+    [key: string]: any; // Allow other properties since WHOIS data is not standardized
+
+  }
+
+  
+
+  // --- Shodan Types ---
+
+  
+
+  export interface ShodanHostData {
+
+    ip_str: string;
+
+    port: number;
+
+    hostnames: string[];
+
+    org?: string;
+
+    os?: string;
+
+    data: string;
+
+    timestamp?: string;
+
+    _shodan_raw: Record<string, any>;
+
+  }
+
+  
+
+  export interface ShodanSearchResponse {
+
+    total: number;
+
+    matches: ShodanHostData[];
+
+  }
+
+  

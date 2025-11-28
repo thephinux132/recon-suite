@@ -25,8 +25,13 @@ function App() {
               </NavLink>
             </li>
             <li>
-              <NavLink to="/email" className={getLinkClass}>
-                Email Recon
+              <NavLink to="/whois" className={getLinkClass}>
+                WHOIS
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/shodan" className={getLinkClass}>
+                Shodan
               </NavLink>
             </li>
           </ul>
